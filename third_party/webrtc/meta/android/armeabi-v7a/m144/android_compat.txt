@@ -1,0 +1,12 @@
+Android compatibility target:
+
+  minSdkVersion: 22
+  requested OS range: Android 5.1/API 22 through current Android releases
+  ABI: armeabi-v7a
+
+This package ships one monolithic static native library:
+
+  lib/libwebrtc.a
+
+The optional test/libwebrtc_android_smoke_test.so is a native load/link smoke
+library for this ABI.

@@ -1,0 +1,129 @@
+set(SRC_FILES
+    src/app/app_runtime.cpp
+    src/app/app_style.cpp
+    src/common/logger_manager.cpp
+    src/main.cpp
+    src/terminal/native_terminal_widget_callbacks.cpp
+    src/terminal/native_terminal_widget_input.cpp
+    src/terminal/native_terminal_widget_mouse.cpp
+    src/terminal/terminal_file_panel.cpp
+    src/terminal/native_terminal_widget.cpp
+    src/terminal/native_terminal_widget_render.cpp
+    src/terminal/terminal_session.cpp
+    src/terminal/terminal_session_unix_pty.cpp
+    src/terminal/terminal_session_windows_io.cpp
+    src/terminal/terminal_session_windows_pty.cpp
+    src/ui/app_title_bar.cpp
+    src/ui/control_window_commands.cpp
+    src/ui/control_window.cpp
+    src/ui/control_window_input.cpp
+    src/ui/control_window_actions.cpp
+    src/ui/control_window_android.cpp
+    src/ui/control_window_layout.cpp
+    src/ui/control_window_state.cpp
+    src/ui/control_window_toolbar.cpp
+    src/ui/control_window_video.cpp
+    src/ui/file_transfer_window_browser.cpp
+    src/ui/file_transfer_window.cpp
+    src/ui/file_transfer_window_tasks.cpp
+    src/ui/main_window_client.cpp
+    src/ui/main_window.cpp
+    src/ui/main_window_events.cpp
+    src/ui/main_window_ui.cpp
+    src/ui/password_line_edit_util.cpp
+    src/ui/settings_window.cpp
+    src/ui/terminal_window.cpp
+    src/util/config_util.cpp
+    src/util/convert_util.cpp
+    src/util/file_packet_util.cpp
+    src/util/file_packet_util_file.cpp
+    src/util/file_packet_util_receive.cpp
+    src/util/file_packet_util_send.cpp
+    src/util/i18n_util.cpp
+    src/util/input_util.cpp
+    src/util/json_util.cpp
+    src/rtc/rtc_data_channel.cpp
+    src/rtc/rtc_internal.cpp
+    src/rtc/rtc_peer_connection.cpp
+    src/rtc/rtc_track.cpp
+    src/webrtc/webrtc_cli_channels.cpp
+    src/webrtc/system_audio_loopback_worker.cpp
+    src/webrtc/webrtc_cli_audio.cpp
+    src/webrtc/webrtc_cli_control.cpp
+    src/webrtc/webrtc_cli_cleanup.cpp
+    src/webrtc/webrtc_cli_files.cpp
+    src/webrtc/webrtc_cli_input_dispatch.cpp
+    src/webrtc/webrtc_cli_lifecycle.cpp
+    src/webrtc/webrtc_cli_signaling.cpp
+    src/webrtc/webrtc_cli_file_transfer.cpp
+    src/webrtc/webrtc_cli_input_channels.cpp
+    src/webrtc/webrtc_cli_peer.cpp
+    src/webrtc/webrtc_cli_senders.cpp
+    src/webrtc/webrtc_cli_terminal.cpp
+    src/webrtc/webrtc_cli_video_send.cpp
+    src/webrtc/webrtc_ctl_cleanup.cpp
+    src/webrtc/webrtc_ctl_audio.cpp
+    src/webrtc/webrtc_ctl_lifecycle.cpp
+    src/webrtc/webrtc_ctl_peer.cpp
+    src/webrtc/webrtc_ctl_reconnect.cpp
+    src/webrtc/webrtc_ctl_signaling.cpp
+    src/webrtc/webrtc_ctl_channels.cpp
+    src/webrtc/webrtc_ctl_file_transfer.cpp
+    src/webrtc/webrtc_ctl_media.cpp
+    src/webrtc/webrtc_ctl_network.cpp
+    src/websocket/ws_cli.cpp
+)
+
+set(HDR_FILES
+    src/app/app_runtime.h
+    src/app/app_style.h
+    src/common/constant.h
+    src/common/logger_manager.h
+    src/common/object_lifecycle.h
+    src/common/platform_headers.h
+    src/common/protocol_constants.h
+    src/common/qt_rtc_metatypes.h
+    src/terminal/terminal_file_panel.h
+    src/terminal/native_terminal_widget_colors.h
+    src/terminal/native_terminal_widget.h
+    src/terminal/terminal_session.h
+    src/ui/app_title_bar.h
+    src/ui/adaptive_ui.h
+    src/ui/control_window.h
+    src/ui/control_window_view_helpers.h
+    src/ui/file_transfer_window.h
+    src/ui/main_window.h
+    src/ui/password_line_edit_util.h
+    src/ui/settings_window.h
+    src/ui/terminal_window.h
+    src/util/config_util.h
+    src/util/convert_util.h
+    src/util/file_packet_util.h
+    src/util/i18n_util.h
+    src/util/input_util.h
+    src/util/json_util.h
+    src/util/key_util.h
+    src/rtc/rtc.hpp
+    src/rtc/rtc_internal.h
+    src/webrtc/webrtc_cli.h
+    src/webrtc/system_audio_loopback_worker.h
+    src/webrtc/webrtc_ctl.h
+    src/websocket/ws_cli.h
+)
+
+set(UI_FILES
+    src/ui/control_window.ui
+    src/ui/file_transfer_window.ui
+    src/ui/main_window.ui
+    src/ui/settings_window.ui
+    src/ui/terminal_window.ui
+)
+
+set(RESOURCE_FILES
+    resource/qt/resources.qrc
+)
+
+set(TS_FILES
+    resource/locale/airan-desk_zh_CN.ts
+    resource/locale/airan-desk_en_US.ts
+)

@@ -1,0 +1,13 @@
+Android AAR package:
+
+  aar: out/aar/android/m144/webrtc-android-m144.aar
+  minSdkVersion: 22
+  ABIs: armeabi-v7a arm64-v8a x86 x86_64
+
+The AAR is for Java/Kotlin Android integration and contains:
+
+  classes.jar
+  jni/<abi>/libjingle_peerconnection_so.so
+
+The per-ABI static libraries remain available under out/lib/android for
+C++/NDK integrations that need libwebrtc.a.

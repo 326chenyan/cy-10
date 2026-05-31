@@ -1,0 +1,158 @@
+set(WEBRTC_ROOT_DIR "${THIRD_PARTY_DIR}/webrtc" CACHE PATH "Google WebRTC static package root")
+set(WEBRTC_MILESTONE "" CACHE STRING "Preferred WebRTC milestone; leave empty for package default")
+set(WEBRTC_WINDOWS_PLATFORM "" CACHE STRING "Preferred Windows WebRTC package platform: win10 or win7; leave empty for package default")
+set(WEBRTC_MSVC_RUNTIME "md" CACHE STRING "Preferred Windows WebRTC MSVC runtime package: md or mt")
+set(WEBRTC_LINUX_STL "gnu" CACHE STRING "Preferred Linux WebRTC STL ABI package: gnu or libcxx")
+
+function(_airan_webrtc_arch out_var)
+    if(ANDROID)
+        if(CMAKE_ANDROID_ARCH_ABI)
+            set(${out_var} "${CMAKE_ANDROID_ARCH_ABI}" PARENT_SCOPE)
+        elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|ARM64")
+            set(${out_var} "arm64-v8a" PARENT_SCOPE)
+        elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "armv7|arm")
+            set(${out_var} "armeabi-v7a" PARENT_SCOPE)
+        elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64")
+            set(${out_var} "x86_64" PARENT_SCOPE)
+        else()
+            set(${out_var} "x86" PARENT_SCOPE)
+        endif()
+    elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|ARM64")
+        set(${out_var} "arm64" PARENT_SCOPE)
+    elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "armv7|armhf|arm")
+        set(${out_var} "armhf" PARENT_SCOPE)
+    elseif(CMAKE_SIZEOF_VOID_P EQUAL 8)
+        set(${out_var} "x64" PARENT_SCOPE)
+    else()
+        set(${out_var} "x86" PARENT_SCOPE)
+    endif()
+endfunction()
+
+function(_airan_select_libwebrtc_target out_target out_platform out_milestone)
+    _airan_webrtc_arch(_arch)
+
+    if(WIN32)
+        if(WEBRTC_WINDOWS_PLATFORM AND NOT WEBRTC_WINDOWS_PLATFORM MATCHES "^(win10|win7)$")
+            message(FATAL_ERROR "WEBRTC_WINDOWS_PLATFORM must be win10 or win7, got: ${WEBRTC_WINDOWS_PLATFORM}")
+        endif()
+        string(TOLOWER "${WEBRTC_MSVC_RUNTIME}" _runtime)
+        if(NOT _runtime MATCHES "^(md|mt)$")
+            message(FATAL_ERROR "WEBRTC_MSVC_RUNTIME must be md or mt, got: ${WEBRTC_MSVC_RUNTIME}")
+        endif()
+
+        if(_arch STREQUAL "arm64")
+            set(_platform "win10")
+            set(_milestone "m144")
+            set(_target "libwebrtc::win10_arm64_m144_${_runtime}")
+        elseif(_arch STREQUAL "x64")
+            if(WEBRTC_WINDOWS_PLATFORM STREQUAL "win7")
+                set(_platform "win7")
+                set(_milestone "m109")
+                set(_target "libwebrtc::win7_x64_m109_${_runtime}")
+            else()
+                set(_platform "win10")
+                set(_milestone "m144")
+                set(_target "libwebrtc::win10_x64_m144_${_runtime}")
+            endif()
+        elseif(_arch STREQUAL "x86")
+            if(WEBRTC_WINDOWS_PLATFORM STREQUAL "win10")
+                message(FATAL_ERROR "No win10/x86 WebRTC package exists under ${WEBRTC_ROOT_DIR}; use win7/x86/m109 or x64.")
+            endif()
+            set(_platform "win7")
+            set(_milestone "m109")
+            set(_target "libwebrtc::win7_x86_m109_${_runtime}")
+        endif()
+    elseif(ANDROID)
+        set(_platform "android")
+        set(_milestone "m144")
+        if(_arch STREQUAL "armeabi-v7a")
+            set(_target "libwebrtc::android_armeabi_v7a_m144")
+        elseif(_arch STREQUAL "arm64-v8a")
+            set(_target "libwebrtc::android_arm64_v8a_m144")
+        elseif(_arch STREQUAL "x86")
+            set(_target "libwebrtc::android_x86_m144")
+        elseif(_arch STREQUAL "x86_64")
+            set(_target "libwebrtc::android_x86_64_m144")
+        endif()
+    elseif(UNIX AND NOT APPLE)
+        set(_platform "linux")
+        set(_milestone "m144")
+        string(TOLOWER "${WEBRTC_LINUX_STL}" _linux_stl)
+        if(NOT _linux_stl MATCHES "^(gnu|libcxx)$")
+            message(FATAL_ERROR "WEBRTC_LINUX_STL must be gnu or libcxx, got: ${WEBRTC_LINUX_STL}")
+        endif()
+        if(_arch STREQUAL "arm64")
+            set(_target "libwebrtc::linux_arm64_m144_${_linux_stl}")
+        elseif(_arch STREQUAL "armhf")
+            set(_target "libwebrtc::linux_armhf_m144_${_linux_stl}")
+        else()
+            set(_target "libwebrtc::linux_x64_m144_${_linux_stl}")
+        endif()
+    endif()
+
+    if(NOT _target)
+        message(FATAL_ERROR "No WebRTC package target is known for ${CMAKE_SYSTEM_NAME}/${CMAKE_SYSTEM_PROCESSOR}/${_arch}")
+    endif()
+
+    if(WEBRTC_MILESTONE AND NOT WEBRTC_MILESTONE STREQUAL _milestone)
+        message(FATAL_ERROR "Requested WEBRTC_MILESTONE=${WEBRTC_MILESTONE}, but ${_platform}/${_arch} uses ${_milestone}.")
+    endif()
+
+    set(${out_target} "${_target}" PARENT_SCOPE)
+    set(${out_platform} "${_platform}" PARENT_SCOPE)
+    string(REGEX REPLACE "^m" "" _milestone_number "${_milestone}")
+    set(${out_milestone} "${_milestone_number}" PARENT_SCOPE)
+endfunction()
+
+_airan_select_libwebrtc_target(LIBWEBRTC_PACKAGE_TARGET LIBWEBRTC_PLATFORM LIBWEBRTC_MILESTONE)
+
+if(WIN32 AND LIBWEBRTC_PLATFORM STREQUAL "win7")
+    set(LIBWEBRTC_WINDOWS_FAMILY "win7" CACHE STRING "WebRTC Windows package family" FORCE)
+endif()
+if(WIN32)
+    set(LIBWEBRTC_MSVC_RUNTIME "${WEBRTC_MSVC_RUNTIME}" CACHE STRING "WebRTC Windows MSVC runtime package" FORCE)
+endif()
+if(UNIX AND NOT APPLE)
+    set(LIBWEBRTC_LINUX_STL "${WEBRTC_LINUX_STL}" CACHE STRING "WebRTC Linux STL ABI package" FORCE)
+endif()
+
+find_package(LibWebRTC CONFIG REQUIRED PATHS "${WEBRTC_ROOT_DIR}" NO_DEFAULT_PATH)
+
+if(NOT TARGET "${LIBWEBRTC_PACKAGE_TARGET}")
+    message(FATAL_ERROR "WebRTC package target ${LIBWEBRTC_PACKAGE_TARGET} was not found in ${WEBRTC_ROOT_DIR}")
+endif()
+
+add_library(libwebrtc INTERFACE)
+target_link_libraries(libwebrtc INTERFACE "${LIBWEBRTC_PACKAGE_TARGET}")
+
+target_compile_definitions(libwebrtc INTERFACE
+    AIRAN_USE_GOOGLE_WEBRTC=1
+    AIRAN_WEBRTC_MILESTONE=${LIBWEBRTC_MILESTONE}
+)
+
+if(WIN32)
+    target_compile_definitions(libwebrtc INTERFACE
+        _CRT_SECURE_NO_WARNINGS
+    )
+    if(LIBWEBRTC_PLATFORM STREQUAL "win7")
+        target_compile_definitions(libwebrtc INTERFACE
+            AIRAN_WEBRTC_WINDOWS_PLATFORM_WIN7=1
+            WINVER=0x0601
+            _WIN32_WINNT=0x0601
+        )
+    else()
+        target_compile_definitions(libwebrtc INTERFACE
+            AIRAN_WEBRTC_WINDOWS_PLATFORM_WIN10=1
+            RTC_ENABLE_WIN_WGC=1
+            WINVER=0x0A00
+            _WIN32_WINNT=0x0A00
+        )
+    endif()
+endif()
+
+get_target_property(LIBWEBRTC_LIBRARY "${LIBWEBRTC_PACKAGE_TARGET}" IMPORTED_LOCATION)
+get_target_property(LIBWEBRTC_INCLUDE_DIR "${LIBWEBRTC_PACKAGE_TARGET}" INTERFACE_INCLUDE_DIRECTORIES)
+
+message(STATUS "Using Google WebRTC package target: ${LIBWEBRTC_PACKAGE_TARGET}")
+message(STATUS "Using Google WebRTC static library: ${LIBWEBRTC_LIBRARY}")
+message(STATUS "Using Google WebRTC includes: ${LIBWEBRTC_INCLUDE_DIR}")

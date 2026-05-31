@@ -1,0 +1,10 @@
+Linux compatibility target:
+
+  Ubuntu 18.04 LTS or newer
+  glibc floor: GLIBC_2.27
+  detected smoke test max glibc: 2.4
+
+This package keeps rtc_link_pipewire=false, so PipeWire support is compiled in
+without forcing a direct libpipewire runtime dependency. Applications still need
+to link or load the normal Linux system libraries required by the WebRTC APIs
+they use.

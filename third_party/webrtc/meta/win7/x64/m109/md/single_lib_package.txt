@@ -1,0 +1,12 @@
+This package intentionally ships one monolithic static library:
+
+  lib\webrtc.lib
+
+WebRTC m109 //:webrtc is built with complete_static_lib=true, so WebRTC third-party
+object files are archived into webrtc.lib. Windows SDK and system import libraries
+may still be needed by the final application link step.
+
+MSVC runtime: /MD
+
+test\webrtc_smoke_test.exe is built for this target and should be run on
+the matching target OS/CPU to verify runtime compatibility.

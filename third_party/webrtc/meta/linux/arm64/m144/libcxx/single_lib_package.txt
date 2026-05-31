@@ -1,0 +1,12 @@
+This package intentionally ships one monolithic static library:
+
+  lib/libwebrtc.a
+
+WebRTC m144 //:webrtc is built with complete_static_lib=true, so WebRTC third-party
+object files are archived into libwebrtc.a. Linux system libraries may still be
+needed by the final application link step.
+
+Linux C++ runtime/STL ABI: libcxx
+
+test/webrtc_smoke_test is built for this target and should be run on the
+matching target OS/CPU to verify runtime compatibility.

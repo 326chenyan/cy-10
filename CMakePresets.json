@@ -1,0 +1,231 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21
+  },
+  "configurePresets": [
+    {
+      "name": "win64-win10-release",
+      "displayName": "win64-win10-release",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/out/build/win64-win10-release",
+      "architecture": "x64",
+      "toolset": "host=x64",
+      "environment": {
+        "VCINSTALLDIR": "C:/Program Files (x86)/Microsoft Visual Studio/2022/Professional/VC/"
+      },
+      "cacheVariables": {
+        "Qt5_DIR": "C:/Qt/5.15.2/msvc2019_64/lib/cmake/Qt5",
+        "OPENSSL_ROOT_DIR": "C:/Program Files/OpenSSL-Win64",
+        "WEBRTC_WINDOWS_PLATFORM": "win10",
+        "WEBRTC_MILESTONE": "m144",
+        "WEBRTC_MSVC_RUNTIME": "md",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL"
+      }
+    },
+    {
+      "name": "win64-win10-debug",
+      "displayName": "win64-win10-debug",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/out/build/win64-win10-debug",
+      "architecture": "x64",
+      "toolset": "host=x64",
+      "environment": {
+        "VCINSTALLDIR": "C:/Program Files (x86)/Microsoft Visual Studio/2022/Professional/VC/"
+      },
+      "cacheVariables": {
+        "Qt5_DIR": "C:/Qt/5.15.2/msvc2019_64/lib/cmake/Qt5",
+        "OPENSSL_ROOT_DIR": "C:/Program Files/OpenSSL-Win64",
+        "WEBRTC_WINDOWS_PLATFORM": "win10",
+        "WEBRTC_MILESTONE": "m144",
+        "WEBRTC_MSVC_RUNTIME": "md",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL"
+      }
+    },
+    {
+      "name": "win64-win7-release",
+      "displayName": "win64-win7-release",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/out/build/win64-win7-release",
+      "architecture": "x64",
+      "toolset": "host=x64",
+      "environment": {
+        "VCINSTALLDIR": "C:/Program Files (x86)/Microsoft Visual Studio/2022/Professional/VC/"
+      },
+      "cacheVariables": {
+        "Qt5_DIR": "C:/Qt/5.15.2/msvc2019_64/lib/cmake/Qt5",
+        "OPENSSL_ROOT_DIR": "C:/Program Files/OpenSSL-Win64",
+        "WEBRTC_WINDOWS_PLATFORM": "win7",
+        "WEBRTC_MILESTONE": "m109",
+        "WEBRTC_MSVC_RUNTIME": "md",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL"
+      }
+    },
+    {
+      "name": "win64-win7-debug",
+      "displayName": "win64-win7-debug",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/out/build/win64-win7-debug",
+      "architecture": "x64",
+      "toolset": "host=x64",
+      "environment": {
+        "VCINSTALLDIR": "C:/Program Files (x86)/Microsoft Visual Studio/2022/Professional/VC/"
+      },
+      "cacheVariables": {
+        "Qt5_DIR": "C:/Qt/5.15.2/msvc2019_64/lib/cmake/Qt5",
+        "OPENSSL_ROOT_DIR": "C:/Program Files/OpenSSL-Win64",
+        "WEBRTC_WINDOWS_PLATFORM": "win7",
+        "WEBRTC_MILESTONE": "m109",
+        "WEBRTC_MSVC_RUNTIME": "md",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL"
+      }
+    },
+    {
+      "name": "win32-win7-release",
+      "displayName": "win32-win7-release",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/out/build/win32-win7-release",
+      "architecture": "win32",
+      "toolset": "host=x86",
+      "environment": {
+        "VCINSTALLDIR": "C:/Program Files (x86)/Microsoft Visual Studio/2022/Professional/VC/"
+      },
+      "cacheVariables": {
+        "Qt5_DIR": "C:/Qt/5.15.2/msvc2019/lib/cmake/Qt5",
+        "OPENSSL_ROOT_DIR": "C:/Program Files (x86)/OpenSSL-Win32",
+        "WEBRTC_WINDOWS_PLATFORM": "win7",
+        "WEBRTC_MILESTONE": "m109",
+        "WEBRTC_MSVC_RUNTIME": "md",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL"
+      }
+    },
+    {
+      "name": "win32-win7-debug",
+      "displayName": "win32-win7-debug",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/out/build/win32-win7-debug",
+      "architecture": "win32",
+      "toolset": "host=x86",
+      "environment": {
+        "VCINSTALLDIR": "C:/Program Files (x86)/Microsoft Visual Studio/2022/Professional/VC/"
+      },
+      "cacheVariables": {
+        "Qt5_DIR": "C:/Qt/5.15.2/msvc2019/lib/cmake/Qt5",
+        "OPENSSL_ROOT_DIR": "C:/Program Files (x86)/OpenSSL-Win32",
+        "WEBRTC_WINDOWS_PLATFORM": "win7",
+        "WEBRTC_MILESTONE": "m109",
+        "WEBRTC_MSVC_RUNTIME": "md",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL"
+      }
+    },
+    {
+      "name": "linux-x86",
+      "displayName": "linux-x86",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/out/build/linux-x86",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_C_FLAGS": "-m32",
+        "CMAKE_CXX_FLAGS": "-m32",
+        "CMAKE_EXE_LINKER_FLAGS": "-m32",
+        "CMAKE_SHARED_LINKER_FLAGS": "-m32"
+      }
+    },
+    {
+      "name": "linux-x64",
+      "displayName": "linux-x64",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/out/build/linux-x64",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++"
+      }
+    },
+    {
+      "name": "linux-arm64",
+      "displayName": "linux-arm64",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/out/build/linux-arm64",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "aarch64-linux-gnu-gcc",
+        "CMAKE_CXX_COMPILER": "aarch64-linux-gnu-g++",
+        "CMAKE_FIND_ROOT_PATH": "/usr/lib/aarch64-linux-gnu"
+      }
+    },
+    {
+      "name": "linux-armhf",
+      "displayName": "linux-armhf",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/out/build/linux-armhf",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "arm-linux-gnueabihf-gcc",
+        "CMAKE_CXX_COMPILER": "arm-linux-gnueabihf-g++",
+        "CMAKE_FIND_ROOT_PATH": "/usr/lib/arm-linux-gnueabihf"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "win64-win10-release",
+      "configurePreset": "win64-win10-release",
+      "configuration": "Release",
+      "jobs": 0 
+    },
+    {
+      "name": "win64-win10-debug",
+      "configurePreset": "win64-win10-debug",
+      "configuration": "Debug",
+      "jobs": 0 
+    },
+    {
+      "name": "win64-win7-release",
+      "configurePreset": "win64-win7-release",
+      "configuration": "Release",
+      "jobs": 0
+    },
+    {
+      "name": "win64-win7-debug",
+      "configurePreset": "win64-win7-debug",
+      "configuration": "Debug",
+      "jobs": 0
+    },
+    {
+      "name": "win32-win7-release",
+      "configurePreset": "win32-win7-release",
+      "configuration": "Release",
+      "jobs": 0 
+    },
+    {
+      "name": "win32-win7-debug",
+      "configurePreset": "win32-win7-debug",
+      "configuration": "Debug",
+      "jobs": 0 
+    },
+    {
+      "name": "linux-x86",
+      "configurePreset": "linux-x86",
+      "configuration": "Release",
+      "jobs": 0 
+    },
+    {
+      "name": "linux-x64",
+      "configurePreset": "linux-x64",
+      "configuration": "Release",
+      "jobs": 0 
+    },
+    {
+      "name": "linux-arm64",
+      "configurePreset": "linux-arm64",
+      "configuration": "Release",
+      "jobs": 0 
+    },
+    {
+      "name": "linux-armhf",
+      "configurePreset": "linux-armhf",
+      "configuration": "Release",
+      "jobs": 0 
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+out
+build
+.*
+*.txt.user
+*.pro.user
+third_party/libwebrtc/*
+!third_party/libwebrtc/*.zip
+!third_party/libwebrtc/*.aar
